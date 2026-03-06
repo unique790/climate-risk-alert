@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Risk Alert System - Register</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">🌍 ClimateRisk Alert</div>
+            <div class="nav-links">
+                <a href="index.html" class="active">Register</a>
+                <a href="admin.html">Admin</a>
+            </div>
+        </nav>
+
+        <div class="main-content">
+            <div class="registration-card">
+                <h1>Climate Risk Alert Registration</h1>
+                <p class="subtitle">Get real-time alerts for climate risks in your area via SMS</p>
+                
+                <div class="location-status" id="locationStatus">
+                    <div class="status-icon">📍</div>
+                    <div class="status-text">Detecting your location...</div>
+                </div>
+
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="+1234567890">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email (Optional)</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location Method</label>
+                        <div class="location-methods">
+                            <label class="method-option">
+                                <input type="radio" name="locationMethod" value="gps" checked>
+                                <span class="method-label">📱 GPS (Most Accurate)</span>
+                            </label>
+                            <label class="method-option">
+                                <input type="radio" name="locationMethod" value="cell">
+                                <span class="method-label">📡 Cell Tower</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" id="cellTowerInfo" style="display: none;">
+                        <p class="info-text">Using cell tower triangulation for location</p>
+                    </div>
+
+                    <button type="submit" class="btn-primary" id="registerBtn">
+                        <span class="btn-text">Register for Alerts</span>
+                        <span class="loading-spinner" style="display: none;">⌛</span>
+                    </button>
+                </form>
+
+                <div class="features">
+                    <h3>How it works:</h3>
+                    <ul>
+                        <li>📍 We detect your location via GPS or cell towers</li>
+                        <li>📱 You'll receive SMS alerts for climate risks in your area</li>
+                        <li>🔄 Location updates automatically when you move</li>
+                        <li>🚨 Get critical alerts immediately</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="alert-preview">
+                <h3>Sample Alert</h3>
+                <div class="sample-alert critical">
+                    <div class="alert-header">
+                        <span class="alert-severity">⚠️ CRITICAL</span>
+                        <span class="alert-time">Now</span>
+                    </div>
+                    <div class="alert-title">Severe Thunderstorm Warning</div>
+                    <div class="alert-message">Take cover immediately. High winds and hail expected.</div>
+                </div>
+                
+                <div class="sample-alert high">
+                    <div class="alert-header">
+                        <span class="alert-severity">🔴 HIGH</span>
+                        <span class="alert-time">5 min ago</span>
+                    </div>
+                    <div class="alert-title">Flood Warning</div>
+                    <div class="alert-message">Avoid low-lying areas. Rising water levels detected.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

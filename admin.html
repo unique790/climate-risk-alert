@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Climate Risk Alert System - Admin</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="nav-brand">🌍 ClimateRisk Alert</div>
+            <div class="nav-links">
+                <a href="index.html">Register</a>
+                <a href="admin.html" class="active">Admin</a>
+            </div>
+        </nav>
+
+        <div class="admin-dashboard">
+            <h1>Admin Dashboard</h1>
+            
+            <div class="dashboard-tabs">
+                <button class="tab-btn active" onclick="showTab('createAlert')">Create Alert</button>
+                <button class="tab-btn" onclick="showTab('viewAlerts')">View Alerts</button>
+                <button class="tab-btn" onclick="showTab('viewUsers')">Registered Users</button>
+            </div>
+
+            <!-- Create Alert Tab -->
+            <div id="createAlert" class="tab-content active">
+                <div class="create-alert-card">
+                    <h2>Send New Climate Alert</h2>
+                    
+                    <form id="alertForm">
+                        <div class="form-group">
+                            <label for="alertTitle">Alert Title</label>
+                            <input type="text" id="alertTitle" name="title" required placeholder="e.g., Severe Thunderstorm Warning">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="alertDescription">Description</label>
+                            <textarea id="alertDescription" name="description" required rows="3" placeholder="Detailed description of the alert..."></textarea>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="severity">Severity Level</label>
+                                <select id="severity" name="severity" required>
+                                    <option value="low">🟢 Low</option>
+                                    <option value="medium">🟡 Medium</option>
+                                    <option value="high">🟠 High</option>
+                                    <option value="critical">🔴 Critical</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="affectedArea">Affected Area</label>
+                                <input type="text" id="affectedArea" name="affectedArea" required placeholder="City/Region">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="latitude">Latitude</label>
+                                <input type="number" id="latitude" name="latitude" step="any" required placeholder="40.7128">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="longitude">Longitude</label>
+                                <input type="number" id="longitude" name="longitude" step="any" required placeholder="-74.0060">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="radiusKm">Radius (km)</label>
+                                <input type="number" id="radiusKm" name="radiusKm" value="10" min="1" max="100" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" id="useCurrentLocation" onclick="useCurrentLocation()">
+                                Use Current Location
+                            </label>
+                        </div>
+
+                        <button type="submit" class="btn-primary" id="sendAlertBtn">
+                            <span class="btn-text">🚨 Send Alert</span>
+                            <span class="loading-spinner" style="display: none;">⌛</span>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="alert-preview-section">
+                    <h3>Alert Preview</h3>
+                    <div id="alertPreview" class="alert-preview-card">
+                        <div class="alert-header">
+                            <span class="alert-severity" id="previewSeverity">🔴 CRITICAL</span>
+                        </div>
+                        <div class="alert-title" id="previewTitle">Severe Thunderstorm Warning</div>
+                        <div class="alert-message" id="previewDescription">Take cover immediately...</div>
+                        <div class="alert-area" id="previewArea">Affected Area: New York City</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- View Alerts Tab -->
+            <div id="viewAlerts" class="tab-content">
+                <h2>Recent Alerts</h2>
+                <div class="alerts-list" id="alertsList">
+                    <div class="loading">Loading alerts...</div>
+                </div>
+            </div>
+
+            <!-- View Users Tab -->
+            <div id="viewUsers" class="tab-content">
+                <h2>Registered Users</h2>
+                <div class="stats-summary">
+                    <div class="stat-card">
+                        <div class="stat-value" id="totalUsers">0</div>
+                        <div class="stat-label">Total Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="gpsUsers">0</div>
+                        <div class="stat-label">GPS Users</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="cellUsers">0</div>
+                        <div class="stat-label">Cell Tower Users</div>
+                    </div>
+                </div>
+                
+                <div class="users-list" id="usersList">
+                    <div class="loading">Loading users...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
